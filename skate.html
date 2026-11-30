@@ -36,14 +36,14 @@
 </head>
 <body class="flex min-h-screen flex-col">
   <!-- Overlay Navbar -->
-  <header id="main-header" class="fixed top-0 left-0 w-full z-50 pointer-events-none transition-all duration-300">
-    <div id="nav-inner" class="w-full px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center transition-all duration-300">
-      <div id="logo-container" class="opacity-0 transition-opacity duration-300">
-        <a href="#home" id="home-link" class="text-xl font-bold tracking-widest text-white">GENKI / 元気</a>
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 pointer-events-auto transition-all duration-300 bg-black/90 backdrop-blur">
+    <div id="nav-inner" class="w-full px-4 sm:px-6 lg:px-8 py-2 flex justify-between items-center transition-all duration-300">
+      <div id="logo-container" class="opacity-100 transition-opacity duration-300">
+        <a href="index.html#home" id="home-link" class="text-xl font-bold tracking-widest text-white">GENKI / 元気</a>
       </div>
       <nav class="flex gap-1 md:gap-4 items-center">
         <div id="desktop-category-links" class="hidden lg:flex items-center gap-1 mr-1">
-          <a href="shop.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
+          <a href="shop.html#categories-all" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
           <a href="kinetic.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Kinetic</a>
           <a href="skate.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Skate</a>
           <!-- <a href="shop.html#categories-tops" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Tops</a>
@@ -51,14 +51,13 @@
           <a href="shop.html#categories-outerwear" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Outerwear</a>
           <a href="shop.html#categories-accessories" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Accessories</a> -->
         </div>
-        <!-- Search -->
         <div id="search-toggle-container" class="relative">
-          <button id="search-toggle-button" aria-label="Search" class="p-2 text-white/90 hover:text-white transition duration-150 hover:bg-white/10 z-10" onclick="toggleSearchInput(event)">
+          <button id="search-toggle-button" aria-label="Search" class="p-2 text-white/90 hover:text-white transition duration-150 hover:bg-white/10 z-10">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </button>
           <div id="search-input-container" class="bg-neutral-800 shadow-xl border border-white/10">
             <input type="text" id="header-search-input" placeholder="Search products..." class="w-full h-10 p-2 bg-transparent text-white text-sm focus:outline-none">
-            <button aria-label="Submit Search" class="absolute right-0 top-0 h-full w-10 text-white/70 hover:text-white transition" onclick="performSearchAndRoute()">
+            <button id="search-submit-button" aria-label="Submit Search" class="absolute right-0 top-0 h-full w-10 text-white/70 hover:text-white transition">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><line x1="21" y1="21" x2="16.65" y2="16.65"></line><circle cx="11" cy="11" r="8"></circle></svg>
             </button>
           </div>
