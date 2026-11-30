@@ -19,50 +19,8 @@
   <style>
     html { background: #0a0a0a; }
     body { min-height: 100vh; background: #0a0a0a; color: #fff; }
-    #search-input-container { display: none; position: absolute; right: 0; top: 100%; width: min(18rem, 80vw); z-index: 60; }
-    #search-input-container.active { display: block; }
-    #mobile-nav-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      width: 100%;
-      background: rgba(0,0,0,.96);
-      border: 1px solid rgba(255,255,255,.12);
-      z-index: 80;
-      opacity: 0;
-      transform: translateY(-6px);
-      pointer-events: none;
-      transition: opacity .2s ease, transform .2s ease;
-    }
-    #mobile-nav-menu.active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    #announcement-bar { width: 100%; height: 28px; border-top: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.9); overflow: hidden; }
-    .announcement-marquee { display: flex; width: max-content; }
-    .announcement-run { display: flex; align-items: center; height: 28px; white-space: nowrap; animation: marquee-slide 26s linear infinite; }
-    .announcement-item { font-size: 11px; text-transform: uppercase; letter-spacing: .28em; color: rgba(255,255,255,.82); padding-right: 2.2rem; padding-left: .6rem; cursor: pointer; }
-    .announcement-item:hover { color: rgba(255,255,255,1); }
-    .announcement-divider { width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,.42); margin-right: 2.2rem; flex: 0 0 auto; }
-    @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .skate-shell { background: linear-gradient(135deg, #171717, #0d0d0d 55%, #24140e); border: 1px solid rgba(255,255,255,.12); }
     .skate-rail { border-left: 1px solid rgba(255,255,255,.15); padding-left: 1.25rem; }
-    @media (max-width: 1023px) {
-      #mobile-nav-menu {
-        position: fixed;
-        top: 64px;
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-width: 100vw;
-        background: rgba(0,0,0,.98);
-        border-top: 1px solid rgba(255,255,255,.08);
-        max-height: calc(100vh - 64px);
-        overflow-y: auto;
-      }
-    }
     @media (max-width: 767px) {
       .skate-rail { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); padding: 1rem 0 0; }
     }
@@ -70,7 +28,6 @@
   <link rel="stylesheet" href="./styles/site-chrome.css">
 </head>
 <body class="flex min-h-screen flex-col">
-  <!-- Overlay Navbar -->
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 pointer-events-auto transition-all duration-300 bg-black/90 backdrop-blur">
     <div id="nav-inner" class="w-full px-4 sm:px-6 lg:px-8 py-2 flex justify-between items-center transition-all duration-300">
       <div id="logo-container" class="opacity-100 transition-opacity duration-300">
@@ -78,13 +35,13 @@
       </div>
       <nav class="flex gap-1 md:gap-4 items-center">
         <div id="desktop-category-links" class="hidden lg:flex items-center gap-1 mr-1">
-          <a href="shop.html#categories-all" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
+          <a href="shop.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
           <a href="kinetic.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Kinetic</a>
           <a href="skate.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Skate</a>
           <!-- <a href="shop.html#categories-tops" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Tops</a>
           <a href="shop.html#categories-bottoms" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Bottoms</a>
           <a href="shop.html#categories-outerwear" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Outerwear</a>
-          <a href="shop.html#categories-accessories" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Accessories</a> -->
+          <a href="shop.htmlcategories-accessories" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Accessories</a> -->
         </div>
         <div id="search-toggle-container" class="relative">
           <button id="search-toggle-button" aria-label="Search" class="p-2 text-white/90 hover:text-white transition duration-150 hover:bg-white/10 z-10">
@@ -110,13 +67,13 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="7" y1="12" x2="20" y2="12"></line><line x1="10" y1="17" x2="20" y2="17"></line></svg>
           </button>
           <div id="mobile-nav-menu" class="shadow-xl">
-            <a href="shop.html#categories-all" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition">Shop All</a>
+            <a href="shop.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition">Shop All</a>
             <a href="kinetic.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Kinetic</a>
             <a href="skate.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Skate</a>
-            <a href="shop.html#categories-tops" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Tops</a>
+            <!-- <a href="shop.html#categories-tops" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Tops</a>
             <a href="shop.html#categories-bottoms" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Bottoms</a>
             <a href="shop.html#categories-outerwear" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Outerwear</a>
-            <a href="shop.html#categories-accessories" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Accessories</a>
+            <a href="shop.html#categories-accessories" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Accessories</a> -->
             <button id="mobile-auth-button" type="button" class="w-full flex items-center justify-between px-4 py-3 text-left text-sm text-white/85 hover:text-white hover:bg-white/5 transition">
               <span>Account</span>
               <span id="mobile-auth-chip" class="text-[10px] uppercase tracking-[0.2em] text-white/45">Guest</span>
@@ -310,98 +267,112 @@
       <p class="text-xs mt-2">Designed and built by <a href="http://ayyjayymcfae-portfolio.vercel.app" target="_blank" class="hover:text-white transition">AyyJayyMcFae</a>.</p>
     </div>
   </footer>
+  <script src="./genki-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./scripts/products.js?v=1.2.4"></script>
+  <script src="./scripts/cart.js?v=1.2.5"></script>
+  <script src="./scripts/ticker.js?v=1.2.4"></script>
+  <script src="./scripts/auth.js?v=1.2.4"></script>
+  <script src="./scripts/ui.js?v=1.2.4"></script>
   <script>
-    window.navigateToProduct = (productId) => { window.location.href = `index.html#${productId}`; };
+    (function () {
+      const searchInputContainer = document.getElementById('search-input-container');
+      const searchToggleButton = document.getElementById('search-toggle-button');
+      const searchSubmitButton = document.getElementById('search-submit-button');
+      const searchInput = document.getElementById('header-search-input');
+      const navInner = document.getElementById('nav-inner');
+      const mobileNavMenu = document.getElementById('mobile-nav-menu');
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
 
-    const searchInputContainer = document.getElementById('search-input-container');
-    const searchToggleButton = document.getElementById('search-toggle-button');
-    const searchSubmitButton = document.getElementById('search-submit-button');
-    const searchInput = document.getElementById('header-search-input');
-    const mobileNavMenu = document.getElementById('mobile-nav-menu');
-    const mobileNavToggle = document.getElementById('mobile-nav-toggle');
-
-    function closeSearchMenu() {
-      searchInputContainer?.classList.remove('active');
-      document.removeEventListener('click', closeSearchOnDocumentClick);
-    }
-
-    function closeMobileNavMenu() {
-      mobileNavMenu?.classList.remove('active');
-      mobileNavToggle?.setAttribute('aria-expanded', 'false');
-      document.removeEventListener('click', closeMobileNavOnDocumentClick);
-    }
-
-    function closeSearchOnDocumentClick(event) {
-      if (!searchInputContainer?.contains(event.target) && !searchToggleButton?.contains(event.target)) {
-        closeSearchMenu();
+      function syncSearchNavState() {
+        navInner?.classList.toggle('search-active', Boolean(searchInputContainer?.classList.contains('active')));
       }
-    }
 
-    function closeMobileNavOnDocumentClick(event) {
-      if (!mobileNavMenu?.contains(event.target) && !mobileNavToggle?.contains(event.target)) {
-        closeMobileNavMenu();
+      function closeSearchOnDocumentClick(event) {
+        if (!searchInputContainer?.contains(event.target) && !searchToggleButton?.contains(event.target)) {
+          searchInputContainer?.classList.remove('active');
+          syncSearchNavState();
+          document.removeEventListener('click', closeSearchOnDocumentClick);
+        }
       }
-    }
 
-    function toggleSearchInput(event) {
-      event?.stopPropagation();
-      closeMobileNavMenu();
-      const isOpen = searchInputContainer?.classList.toggle('active');
-      if (isOpen) {
-        searchInput?.focus();
-        document.addEventListener('click', closeSearchOnDocumentClick);
-      } else {
-        document.removeEventListener('click', closeSearchOnDocumentClick);
-      }
-    }
-
-    function toggleMobileNavMenu(event) {
-      event?.stopPropagation();
-      closeSearchMenu();
-      const isOpen = mobileNavMenu?.classList.toggle('active');
-      mobileNavToggle?.setAttribute('aria-expanded', String(Boolean(isOpen)));
-      if (isOpen) {
-        document.addEventListener('click', closeMobileNavOnDocumentClick);
-      } else {
+      function closeMobileNavMenu() {
+        mobileNavMenu?.classList.remove('active');
+        mobileNavToggle?.setAttribute('aria-expanded', 'false');
         document.removeEventListener('click', closeMobileNavOnDocumentClick);
       }
-    }
 
-    function performSearchAndRoute() {
-      const query = searchInput?.value.trim();
-      window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
-    }
-
-    window.toggleSearchInput = toggleSearchInput;
-    window.toggleMobileNavMenu = toggleMobileNavMenu;
-    window.performSearchAndRoute = performSearchAndRoute;
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderSkateCollectionFromProducts();
-      window.initSupabaseWishlist?.();
-      window.initAnnouncementTicker?.();
-      searchToggleButton?.addEventListener('click', toggleSearchInput);
-      searchSubmitButton?.addEventListener('click', performSearchAndRoute);
-      mobileNavToggle?.addEventListener('click', toggleMobileNavMenu);
-      mobileNavMenu?.querySelectorAll('a, button').forEach((item) => {
-        item.addEventListener('click', closeMobileNavMenu);
-      });
-      searchInput?.addEventListener('keypress', (event) => {
-        if (event.key === 'Enter') {
-          event.preventDefault();
-          performSearchAndRoute();
-        }
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
+      function closeMobileNavOnDocumentClick(event) {
+        if (!mobileNavMenu?.contains(event.target) && !mobileNavToggle?.contains(event.target)) {
           closeMobileNavMenu();
-          closeSearchMenu();
         }
+      }
+
+      window.navigateToProduct = (productId) => {
+        window.location.href = `index.html#${productId}`;
+      };
+
+      window.toggleSearchInput = function (event) {
+        event?.stopPropagation();
+        closeMobileNavMenu();
+        const isOpen = searchInputContainer?.classList.toggle('active');
+        syncSearchNavState();
+        if (isOpen) {
+          searchInput?.focus();
+          document.addEventListener('click', closeSearchOnDocumentClick);
+        } else {
+          document.removeEventListener('click', closeSearchOnDocumentClick);
+        }
+      };
+
+      window.toggleMobileNavMenu = function (event) {
+        event?.stopPropagation();
+        searchInputContainer?.classList.remove('active');
+        syncSearchNavState();
+        document.removeEventListener('click', closeSearchOnDocumentClick);
+        const isOpen = mobileNavMenu?.classList.toggle('active');
+        mobileNavToggle?.setAttribute('aria-expanded', String(Boolean(isOpen)));
+        if (isOpen) {
+          document.addEventListener('click', closeMobileNavOnDocumentClick);
+        } else {
+          document.removeEventListener('click', closeMobileNavOnDocumentClick);
+        }
+      };
+
+      window.performSearchAndRoute = function () {
+        const query = searchInput?.value.trim();
+        window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderSkateCollectionFromProducts();
+        window.initSupabaseWishlist?.();
+        window.initAnnouncementTicker?.();
+        searchToggleButton?.addEventListener('click', window.toggleSearchInput);
+        searchSubmitButton?.addEventListener('click', window.performSearchAndRoute);
+        mobileNavToggle?.addEventListener('click', window.toggleMobileNavMenu);
+        mobileNavMenu?.querySelectorAll('a, button').forEach((item) => {
+          item.addEventListener('click', closeMobileNavMenu);
+        });
+        searchInput?.addEventListener('keypress', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            window.performSearchAndRoute();
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            closeMobileNavMenu();
+            searchInputContainer?.classList.remove('active');
+            syncSearchNavState();
+            document.removeEventListener('click', closeSearchOnDocumentClick);
+          }
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 1024) closeMobileNavMenu();
+        });
       });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth >= 1024) closeMobileNavMenu();
-      });
-    });
+    })();
   </script>
 </body>
 </html>
