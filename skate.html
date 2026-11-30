@@ -21,6 +21,25 @@
     body { min-height: 100vh; background: #0a0a0a; color: #fff; }
     #search-input-container { display: none; position: absolute; right: 0; top: 100%; width: min(18rem, 80vw); z-index: 60; }
     #search-input-container.active { display: block; }
+    #mobile-nav-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: rgba(0,0,0,.96);
+      border: 1px solid rgba(255,255,255,.12);
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    #mobile-nav-menu.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
     #announcement-bar { width: 100%; height: 28px; border-top: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.9); overflow: hidden; }
     .announcement-marquee { display: flex; width: max-content; }
     .announcement-run { display: flex; align-items: center; height: 28px; white-space: nowrap; animation: marquee-slide 26s linear infinite; }
@@ -30,7 +49,23 @@
     @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .skate-shell { background: linear-gradient(135deg, #171717, #0d0d0d 55%, #24140e); border: 1px solid rgba(255,255,255,.12); }
     .skate-rail { border-left: 1px solid rgba(255,255,255,.15); padding-left: 1.25rem; }
-    @media (max-width: 767px) { .skate-rail { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); padding: 1rem 0 0; } #mobile-nav-menu { position: fixed; top: 64px; left: 0; right: 0; max-height: calc(100vh - 64px); overflow-y: auto; } }
+    @media (max-width: 1023px) {
+      #mobile-nav-menu {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100vw;
+        background: rgba(0,0,0,.98);
+        border-top: 1px solid rgba(255,255,255,.08);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+      }
+    }
+    @media (max-width: 767px) {
+      .skate-rail { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); padding: 1rem 0 0; }
+    }
   </style>
   <link rel="stylesheet" href="./styles/site-chrome.css">
 </head>
@@ -275,32 +310,96 @@
       <p class="text-xs mt-2">Designed and built by <a href="http://ayyjayymcfae-portfolio.vercel.app" target="_blank" class="hover:text-white transition">AyyJayyMcFae</a>.</p>
     </div>
   </footer>
-  <script src="./genki-config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./scripts/products.js?v=1.2.4"></script>
-  <script src="./scripts/cart.js?v=1.2.5"></script>
-  <script src="./scripts/ticker.js?v=1.2.4"></script>
-  <script src="./scripts/auth.js?v=1.2.4"></script>
-  <script src="./scripts/ui.js?v=1.2.4"></script>
   <script>
     window.navigateToProduct = (productId) => { window.location.href = `index.html#${productId}`; };
-    function toggleSearchInput(event) { event?.stopPropagation(); document.getElementById('search-input-container')?.classList.toggle('active'); document.getElementById('header-search-input')?.focus(); }
-    function toggleMobileNavMenu(event) { event?.stopPropagation(); document.getElementById('mobile-nav-menu')?.classList.toggle('active'); }
-    function performSearchAndRoute() { const query = document.getElementById('header-search-input')?.value.trim(); window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html'; }
+
+    const searchInputContainer = document.getElementById('search-input-container');
+    const searchToggleButton = document.getElementById('search-toggle-button');
+    const searchSubmitButton = document.getElementById('search-submit-button');
+    const searchInput = document.getElementById('header-search-input');
+    const mobileNavMenu = document.getElementById('mobile-nav-menu');
+    const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+
+    function closeSearchMenu() {
+      searchInputContainer?.classList.remove('active');
+      document.removeEventListener('click', closeSearchOnDocumentClick);
+    }
+
+    function closeMobileNavMenu() {
+      mobileNavMenu?.classList.remove('active');
+      mobileNavToggle?.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('click', closeMobileNavOnDocumentClick);
+    }
+
+    function closeSearchOnDocumentClick(event) {
+      if (!searchInputContainer?.contains(event.target) && !searchToggleButton?.contains(event.target)) {
+        closeSearchMenu();
+      }
+    }
+
+    function closeMobileNavOnDocumentClick(event) {
+      if (!mobileNavMenu?.contains(event.target) && !mobileNavToggle?.contains(event.target)) {
+        closeMobileNavMenu();
+      }
+    }
+
+    function toggleSearchInput(event) {
+      event?.stopPropagation();
+      closeMobileNavMenu();
+      const isOpen = searchInputContainer?.classList.toggle('active');
+      if (isOpen) {
+        searchInput?.focus();
+        document.addEventListener('click', closeSearchOnDocumentClick);
+      } else {
+        document.removeEventListener('click', closeSearchOnDocumentClick);
+      }
+    }
+
+    function toggleMobileNavMenu(event) {
+      event?.stopPropagation();
+      closeSearchMenu();
+      const isOpen = mobileNavMenu?.classList.toggle('active');
+      mobileNavToggle?.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (isOpen) {
+        document.addEventListener('click', closeMobileNavOnDocumentClick);
+      } else {
+        document.removeEventListener('click', closeMobileNavOnDocumentClick);
+      }
+    }
+
+    function performSearchAndRoute() {
+      const query = searchInput?.value.trim();
+      window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
+    }
+
+    window.toggleSearchInput = toggleSearchInput;
+    window.toggleMobileNavMenu = toggleMobileNavMenu;
+    window.performSearchAndRoute = performSearchAndRoute;
+
     document.addEventListener('DOMContentLoaded', () => {
-      const searchToggleButton = document.getElementById('search-toggle-button');
-      const searchSubmitButton = document.getElementById('search-submit-button');
-      const searchInput = document.getElementById('header-search-input');
       renderSkateCollectionFromProducts();
       window.initSupabaseWishlist?.();
       window.initAnnouncementTicker?.();
       searchToggleButton?.addEventListener('click', toggleSearchInput);
       searchSubmitButton?.addEventListener('click', performSearchAndRoute);
+      mobileNavToggle?.addEventListener('click', toggleMobileNavMenu);
+      mobileNavMenu?.querySelectorAll('a, button').forEach((item) => {
+        item.addEventListener('click', closeMobileNavMenu);
+      });
       searchInput?.addEventListener('keypress', (event) => {
         if (event.key === 'Enter') {
           event.preventDefault();
           performSearchAndRoute();
         }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeMobileNavMenu();
+          closeSearchMenu();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) closeMobileNavMenu();
       });
     });
   </script>

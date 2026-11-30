@@ -164,6 +164,20 @@
       transform: translateY(0);
       pointer-events: auto;
     }
+    @media (max-width: 1023px) {
+      #mobile-nav-menu {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 64px;
+        width: 100%;
+        max-width: 100vw;
+        background: rgba(0,0,0,.98);
+        border-top: 1px solid rgba(255,255,255,.08);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+      }
+    }
     @media (max-width: 767px) {
       #nav-inner nav { gap: .15rem; }
       #search-toggle-container { position: static; }
@@ -179,19 +193,8 @@
         z-index: 80;
       }
       #search-input-container.active { width: auto; }
-      #mobile-nav-menu {
-        position: fixed;
-        left: 0;
-        right: 0;
-        top: 64px;
-        width: 100%;
-        max-width: 100vw;
-        background: rgba(0,0,0,.98);
-        border-top: 1px solid rgba(255,255,255,.08);
-        max-height: calc(100vh - 64px);
-        overflow-y: auto;
-      }
     }
+    
     .kinetic-shell {
       position: relative;
       overflow: hidden;
@@ -267,14 +270,14 @@
 </head>
 <body>
   <!-- Overlay Navbar -->
-  <header id="main-header" class="fixed top-0 left-0 w-full z-50 pointer-events-auto transition-all duration-300 bg-black/90 backdrop-blur">
-    <div id="nav-inner" class="w-full px-4 sm:px-6 lg:px-8 py-2 flex justify-between items-center transition-all duration-300">
-      <div id="logo-container" class="opacity-100 transition-opacity duration-300">
-        <a href="index.html#home" id="home-link" class="text-xl font-bold tracking-widest text-white">GENKI / 元気</a>
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 pointer-events-none transition-all duration-300">
+    <div id="nav-inner" class="w-full px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center transition-all duration-300">
+      <div id="logo-container" class="opacity-0 transition-opacity duration-300">
+        <a href="#home" id="home-link" class="text-xl font-bold tracking-widest text-white">GENKI / 元気</a>
       </div>
       <nav class="flex gap-1 md:gap-4 items-center">
         <div id="desktop-category-links" class="hidden lg:flex items-center gap-1 mr-1">
-          <a href="shop.html#categories-all" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
+          <a href="shop.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
           <a href="kinetic.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Kinetic</a>
           <a href="skate.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Skate</a>
           <!-- <a href="shop.html#categories-tops" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Tops</a>
@@ -282,13 +285,14 @@
           <a href="shop.html#categories-outerwear" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Outerwear</a>
           <a href="shop.html#categories-accessories" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Accessories</a> -->
         </div>
+        <!-- Search -->
         <div id="search-toggle-container" class="relative">
-          <button id="search-toggle-button" aria-label="Search" class="p-2 text-white/90 hover:text-white transition duration-150 hover:bg-white/10 z-10">
+          <button id="search-toggle-button" aria-label="Search" class="p-2 text-white/90 hover:text-white transition duration-150 hover:bg-white/10 z-10" onclick="toggleSearchInput(event)">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </button>
           <div id="search-input-container" class="bg-neutral-800 shadow-xl border border-white/10">
             <input type="text" id="header-search-input" placeholder="Search products..." class="w-full h-10 p-2 bg-transparent text-white text-sm focus:outline-none">
-            <button id="search-submit-button" aria-label="Submit Search" class="absolute right-0 top-0 h-full w-10 text-white/70 hover:text-white transition">
+            <button aria-label="Submit Search" class="absolute right-0 top-0 h-full w-10 text-white/70 hover:text-white transition" onclick="performSearchAndRoute()">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><line x1="21" y1="21" x2="16.65" y2="16.65"></line><circle cx="11" cy="11" r="8"></circle></svg>
             </button>
           </div>
@@ -523,14 +527,6 @@
     </div>
   </div>
 
-<script></script>
-  <script src="./genki-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./scripts/products.js?v=1.2.4"></script>
-<script src="./scripts/cart.js?v=1.2.5"></script>
-<script src="./scripts/ticker.js?v=1.2.4"></script>
-<script src="./scripts/auth.js?v=1.2.4"></script>
-<script src="./scripts/ui.js?v=1.2.4"></script>
   <script>
     const searchInputContainer = document.getElementById('search-input-container');
     const searchToggleButton = document.getElementById('search-toggle-button');
@@ -544,30 +540,37 @@
       navInner?.classList.toggle('search-active', Boolean(searchInputContainer?.classList.contains('active')));
     }
 
+    function closeSearchMenu() {
+      searchInputContainer?.classList.remove('active');
+      syncSearchNavState();
+      document.removeEventListener('click', closeSearchOnDocumentClick);
+    }
+
+    function closeMobileNavMenu() {
+      mobileNavMenu?.classList.remove('active');
+      mobileNavToggle?.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('click', closeMobileNavOnDocumentClick);
+    }
+
     function closeSearchOnDocumentClick(event) {
-      if (!searchInputContainer.contains(event.target) && !searchToggleButton.contains(event.target)) {
-        searchInputContainer.classList.remove('active');
-        syncSearchNavState();
-        document.removeEventListener('click', closeSearchOnDocumentClick);
+      if (!searchInputContainer?.contains(event.target) && !searchToggleButton?.contains(event.target)) {
+        closeSearchMenu();
       }
     }
 
     function closeMobileNavOnDocumentClick(event) {
-      if (!mobileNavMenu.contains(event.target) && !mobileNavToggle.contains(event.target)) {
-        mobileNavMenu.classList.remove('active');
-        mobileNavToggle.setAttribute('aria-expanded', 'false');
-        document.removeEventListener('click', closeMobileNavOnDocumentClick);
+      if (!mobileNavMenu?.contains(event.target) && !mobileNavToggle?.contains(event.target)) {
+        closeMobileNavMenu();
       }
     }
 
     function toggleSearchInput(event) {
       if (event) event.stopPropagation();
-      mobileNavMenu.classList.remove('active');
-      mobileNavToggle.setAttribute('aria-expanded', 'false');
-      searchInputContainer.classList.toggle('active');
+      closeMobileNavMenu();
+      const isOpen = searchInputContainer?.classList.toggle('active');
       syncSearchNavState();
-      if (searchInputContainer.classList.contains('active')) {
-        searchInput.focus();
+      if (isOpen) {
+        searchInput?.focus();
         document.addEventListener('click', closeSearchOnDocumentClick);
       } else {
         document.removeEventListener('click', closeSearchOnDocumentClick);
@@ -576,11 +579,9 @@
 
     function toggleMobileNavMenu(event) {
       if (event) event.stopPropagation();
-      searchInputContainer.classList.remove('active');
-      syncSearchNavState();
-      document.removeEventListener('click', closeSearchOnDocumentClick);
-      const isOpen = mobileNavMenu.classList.toggle('active');
-      mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+      closeSearchMenu();
+      const isOpen = mobileNavMenu?.classList.toggle('active');
+      mobileNavToggle?.setAttribute('aria-expanded', String(Boolean(isOpen)));
       if (isOpen) {
         document.addEventListener('click', closeMobileNavOnDocumentClick);
       } else {
@@ -589,7 +590,7 @@
     }
 
     function performSearchAndRoute() {
-      const query = searchInput.value.trim();
+      const query = searchInput?.value.trim();
       const target = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
       window.location.href = target;
     }
@@ -610,11 +611,24 @@
       window.initAnnouncementTicker?.();
       searchToggleButton?.addEventListener('click', toggleSearchInput);
       searchSubmitButton?.addEventListener('click', performSearchAndRoute);
+      mobileNavToggle?.addEventListener('click', toggleMobileNavMenu);
+      mobileNavMenu?.querySelectorAll('a, button').forEach((item) => {
+        item.addEventListener('click', closeMobileNavMenu);
+      });
       searchInput?.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           performSearchAndRoute();
         }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMobileNavMenu();
+          closeSearchMenu();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) closeMobileNavMenu();
       });
     });
   </script>
