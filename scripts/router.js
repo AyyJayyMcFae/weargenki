@@ -358,6 +358,7 @@ window.__GENKI_LAST_ROUTE_HASH = baseHash || '#home';
     //   window.refreshAuthState?.();
     // }
     if (pageId === 'lookbook-main-page') renderLookbookMain();
+    if (pageId === 'wishlist-page') window.renderWishlistPage?.();
     if (pageId === 'product-page') renderProduct(baseHash.replace('#', ''));
     if (pageId === 'deck-page') {
       console.log('Rendering deck page for:', baseHash);
