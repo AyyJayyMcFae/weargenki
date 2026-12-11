@@ -425,10 +425,10 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
     const map = {
       'skate-product-grid': '#skate',
       'kinetic-product-grid': '#kinetic',
-      'shop-product-grid': 'shop.html',
+      'shop-product-grid': '#shop',
       'wishlist-product-grid': '#wishlist'
     };
-    const gridHash = map[options.gridId] || (window.location.hash || 'shop.html').split('?')[0];
+    const gridHash = map[options.gridId] || (window.location.hash || '#shop').split('?')[0];
     try {
       const pos = parseInt(sessionStorage.getItem(`scrollPos:${gridHash}`) || '0', 10);
       if (pos) {
@@ -442,16 +442,17 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
 // Navigation helpers: save scroll + collection before navigating to product
 function navigateToProduct(productId) {
   try {
-    const currentHash = (window.location.hash || 'shop.html').split('?')[0];
+    const currentHash = (window.location.hash || '#shop').split('?')[0];
     sessionStorage.setItem(`scrollPos:${currentHash}`, String(window.scrollY || 0));
     sessionStorage.setItem('lastCollectionHash', currentHash);
   } catch (e) {}
   window.location.hash = `#${productId}`;
 }
 
-function goBackToLastCollection(defaultHash = 'shop.html') {
+function goBackToLastCollection(defaultHash = '#shop') {
   try {
-    const target = sessionStorage.getItem('lastCollectionHash') || defaultHash;
+    const savedCollection = sessionStorage.getItem('lastCollectionHash');
+    const target = savedCollection === 'shop.html' ? '#shop' : (savedCollection || defaultHash);
     window.location.hash = target;
   } catch (e) {
     window.location.hash = defaultHash;
@@ -463,6 +464,7 @@ function updateBackToCollectionButton() {
   if (!nodes.length) return;
   const hash = sessionStorage.getItem('lastCollectionHash') || (window.location.hash || 'shop.html').split('?')[0];
   const mapLabel = {
+    '#shop': 'Back to All Products',
     'shop.html': 'Back to All Products',
     '#skate': 'Back to Skate',
     '#kinetic': 'Back to Kinetic'
@@ -686,7 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const normalize = (href) => {
       if (!href) return null;
       const h = String(href).split('?')[0];
-      if (h.startsWith('shop.html')) return 'shop.html';
+      if (h.startsWith('shop.html')) return '#shop';
       if (h.startsWith('#skate')) return '#skate';
       if (h.startsWith('#kinetic')) return '#kinetic';
       return null;
