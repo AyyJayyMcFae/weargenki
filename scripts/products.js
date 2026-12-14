@@ -1375,7 +1375,7 @@ const PRODUCTS = [
   // =============================================================
   createDeckProduct({
     id: 'genki-penumbra-deck',
-    title: 'Penumbra Deck',
+    title: 'The Penumbra',
     keywords: 'skateboard shadow penumbra deck street skate genki custom build complete',
     description: 'Classic GENKI deck with the shared build configurator.',
     images: [
@@ -1386,7 +1386,7 @@ const PRODUCTS = [
   }),
   createDeckProduct({
     id: 'saiko-psycho-split-deck',
-    title: 'Saiko Psycho Split Deck',
+    title: 'The Saiko Psycho Split',
     keywords: 'skateboard deck street skate saiko psycho split custom build complete',
     description: 'Saiko Psycho Split deck using the shared builder options.',
     images: [
@@ -1397,13 +1397,24 @@ const PRODUCTS = [
   }),
   createDeckProduct({
     id: 'saiko-psycho-logo-deck',
-    title: 'Saiko Psycho Logo Deck',
+    title: 'The Saiko Psycho Block',
     keywords: 'skateboard deck street skate saiko psycho logo custom build complete',
     description: 'Saiko Psycho Logo deck using the shared builder options.',
     images: [
       'https://res.cloudinary.com/dzhvdoifb/image/upload/v1779383711/f610cafc-e655-48f1-a51c-7bfc31ac71c4.png',
       'https://placehold.co/800x3000/1a1a1a/ffffff?text=Saiko+Psycho+Logo+Deck+Back',
       'https://placehold.co/800x3000/1a1a1a/ffffff?text=Saiko+Psycho+Logo+Deck+Side',
+    ],
+  }),
+  createDeckProduct({ 
+    id: 'the-blank-deck',
+    title: 'The Blank',
+    keywords: 'skateboard deck street skate blank custom build complete',
+    description: 'Blank deck using the shared builder options.',
+    images: [
+      'https://products.boardpusher.com/2603/05/custom-skateboard-795af404-607d-4be9-bbc9-7a22f26db595lgm.jpg?v=cf',
+      'https://placehold.co/800x3000/1a1a1a/ffffff?text=The+Blank+Deck+Side',
+      'https://placehold.co/800x3000/1a1a1a/ffffff?text=The+Blank+Deck+Back',
     ],
   })
 ];
