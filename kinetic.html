@@ -585,7 +585,7 @@
 
       window.performSearchAndRoute = function () {
         const query = searchInput?.value.trim();
-        window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
+        window.location.href = query ? `/shop.html?q=${encodeURIComponent(query)}` : '/shop.html';
       };
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -629,7 +629,12 @@
 <script src="./scripts/ui.js?v=1.2.4"></script>
 <script>
   window.navigateToProduct = function (productId) {
-    window.location.href = `index.html#${productId}`;
+    try {
+      sessionStorage.setItem('lastCollectionHash', '#kinetic');
+      sessionStorage.setItem('lastCollectionUrl', window.location.href);
+      sessionStorage.setItem('scrollPos:#kinetic', String(window.scrollY || 0));
+    } catch (_) {}
+    window.location.href = `/products/${encodeURIComponent(productId)}`;
   };
 </script>
 

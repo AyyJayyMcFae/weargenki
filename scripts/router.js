@@ -1,5 +1,5 @@
 // =============================================================
-// router.js — Hash-based SPA router, navbar, shop filters
+// router.js — Path/hash router, navbar, shop filters
 // Depends on: products.js, ui.js, auth.js, ticker.js
 // =============================================================
 
@@ -79,6 +79,10 @@
   }
 
   function applyCurrentRouteOffset() {
+    if (/^\/products\/[^/]+\/?$/.test(window.location.pathname)) {
+      applyAppTopOffset('not-home');
+      return;
+    }
     const base = (window.location.hash || '#home').split('?')[0].split('/')[0];
     applyAppTopOffset(!base || base === '#home' ? 'home-page' : 'not-home');
   }
@@ -154,7 +158,7 @@
     const query = searchInput.value.trim();
     searchInputContainer.classList.remove('active');
     syncSearchNavState();
-    window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
+    window.location.href = query ? `/shop.html?q=${encodeURIComponent(query)}` : '/shop.html';
   };
 
   searchInput?.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); window.performSearchAndRoute(); } });
@@ -232,17 +236,47 @@
   // ── Router ────────────────────────────────────────────────────
   function route() {
     if (window.location.hash.includes('access_token')) return;
+    const productPathMatch = window.location.pathname.match(/^\/products\/([^/]+)\/?$/);
+    let pathProductId = '';
+    try {
+      pathProductId = productPathMatch ? decodeURIComponent(productPathMatch[1]) : '';
+    } catch (error) {
+      window.location.replace('/shop.html');
+      return;
+    }
+    const pathProduct = PRODUCTS.find((product) => product.id === pathProductId);
+    if (productPathMatch && !pathProduct) {
+      window.location.replace('/shop.html');
+      return;
+    }
+
     const fullHash = window.location.hash || '#home';
     const hashWithoutQuery = fullHash.split('?')[0];
     const hashParts = hashWithoutQuery.split('/');
     const baseHash = hashParts[0];
     const categoriesSlug = hashParts[1];
     const urlParams = new URLSearchParams(fullHash.split('?')[1] || '');
+    if (baseHash === '#shop') {
+      if (categoriesSlug?.startsWith('categories-') && !urlParams.has('category')) {
+        urlParams.set('category', categoriesSlug.replace('categories-', ''));
+      }
+      const query = urlParams.toString();
+      window.location.replace(`/shop.html${query ? `?${query}` : ''}`);
+      return;
+    }
+
+    const hashProduct = PRODUCTS.find((product) => `#${product.id}` === baseHash);
+    const activeProduct = pathProduct || hashProduct;
 
 if (baseHash === '#checkout') {
   window.openCheckoutModal?.();
-  window.__GENKI_JUST_OPENED_CHECKOUT = true;
-  window.location.hash = window.__GENKI_LAST_ROUTE_HASH || '#home';
+  if (pathProduct) {
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    window.__GENKI_JUST_OPENED_CHECKOUT = false;
+  } else {
+    window.__GENKI_JUST_OPENED_CHECKOUT = true;
+    window.location.hash = window.__GENKI_LAST_ROUTE_HASH || '#home';
+  }
   return;
 }
 if (window.__GENKI_JUST_OPENED_CHECKOUT) {
@@ -252,12 +286,14 @@ if (window.__GENKI_JUST_OPENED_CHECKOUT) {
 }
 window.__GENKI_LAST_ROUTE_HASH = baseHash || '#home';
 
+  if (hashProduct && !pathProduct && /^https?:$/.test(window.location.protocol)) {
+    window.history.replaceState(null, '', `/products/${encodeURIComponent(hashProduct.id)}`);
+  }
+
     // Resolve page ID
     let pageId = pageMap[baseHash] || 'home-page';
-    if (PRODUCTS.some((p) => `#${p.id}` === baseHash)) {
-      const product = PRODUCTS.find((p) => `#${p.id}` === baseHash);
-      console.log('Product found:', product?.id, 'productType:', product?.productType);
-      pageId = product?.productType === 'deck' ? 'deck-page' : 'product-page';
+    if (activeProduct) {
+      pageId = activeProduct.productType === 'deck' ? 'deck-page' : 'product-page';
     }
     else if (baseHash.startsWith('#lookbook-') && baseHash !== '#lookbook-main') pageId = 'lookbook-item-page';
     else if (baseHash === '#shop' && categoriesSlug?.startsWith('categories-')) pageId = 'shop-page';
@@ -359,10 +395,9 @@ window.__GENKI_LAST_ROUTE_HASH = baseHash || '#home';
     // }
     if (pageId === 'lookbook-main-page') renderLookbookMain();
     if (pageId === 'wishlist-page') window.renderWishlistPage?.();
-    if (pageId === 'product-page') renderProduct(baseHash.replace('#', ''));
+    if (pageId === 'product-page') renderProduct(activeProduct.id);
     if (pageId === 'deck-page') {
-      console.log('Rendering deck page for:', baseHash);
-      renderDeck(baseHash.replace('#', ''));
+      renderDeck(activeProduct.id);
     }
     if (pageId === 'lookbook-item-page') renderLook(baseHash.replace('#', ''));
 

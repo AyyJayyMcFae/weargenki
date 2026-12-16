@@ -443,19 +443,32 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
 function navigateToProduct(productId) {
   try {
     const currentHash = (window.location.hash || '#shop').split('?')[0];
-    sessionStorage.setItem(`scrollPos:${currentHash}`, String(window.scrollY || 0));
-    sessionStorage.setItem('lastCollectionHash', currentHash);
+    const isProductPage = /^\/products\/[^/]+\/?$/.test(window.location.pathname)
+      || PRODUCTS.some((product) => `#${product.id}` === currentHash);
+    if (!isProductPage) {
+      sessionStorage.setItem(`scrollPos:${currentHash}`, String(window.scrollY || 0));
+      sessionStorage.setItem('lastCollectionHash', currentHash);
+      sessionStorage.setItem('lastCollectionUrl', window.location.href);
+    }
   } catch (e) {}
-  window.location.hash = `#${productId}`;
+  window.location.href = `/products/${encodeURIComponent(productId)}`;
 }
 
-function goBackToLastCollection(defaultHash = '#shop') {
+function goBackToLastCollection(defaultUrl = '/shop.html') {
   try {
+    const savedCollectionUrl = sessionStorage.getItem('lastCollectionUrl');
+    if (savedCollectionUrl) {
+      sessionStorage.removeItem('lastCollectionUrl');
+      window.location.href = savedCollectionUrl;
+      return;
+    }
     const savedCollection = sessionStorage.getItem('lastCollectionHash');
-    const target = savedCollection === 'shop.html' ? '#shop' : (savedCollection || defaultHash);
-    window.location.hash = target;
+    const target = savedCollection && savedCollection !== '#shop' && savedCollection !== 'shop.html'
+      ? `/index.html${savedCollection}`
+      : defaultUrl;
+    window.location.href = target;
   } catch (e) {
-    window.location.hash = defaultHash;
+    window.location.href = defaultUrl;
   }
 }
 
@@ -1742,9 +1755,9 @@ function getLookAction(item) {
   const type = getLookType(item);
   if (type === 'drawing-board') {
     const href = item?.linkedProduct
-      ? `#${item.linkedProduct}`
+      ? `/products/${encodeURIComponent(item.linkedProduct)}`
       : item?.linkedSearch
-        ? `shop.html?q=${encodeURIComponent(item.linkedSearch)}`
+        ? `/shop.html?q=${encodeURIComponent(item.linkedSearch)}`
         : item?.linkedHref || '';
     return {
       href,
@@ -1760,7 +1773,7 @@ function getLookAction(item) {
     };
   }
   return {
-    href: item?.linkedProduct ? `#${item.linkedProduct}` : '',
+    href: item?.linkedProduct ? `/products/${encodeURIComponent(item.linkedProduct)}` : '',
     cardLabel: item?.linkedLabel || 'Shop the fit',
     buttonLabel: item?.linkedLabel || 'View Product'
   };
@@ -1867,11 +1880,18 @@ function renderLook(key) {
   if (captionEl) captionEl.textContent = data.caption;
   if (linkedBtn) {
     if (action.href) {
-  linkedBtn.href = action.href.startsWith('#') ? `index.html${action.href}` : action.href;
+      linkedBtn.href = action.href.startsWith('#') ? `index.html${action.href}` : action.href;
       linkedBtn.textContent = action.buttonLabel;
       linkedBtn.style.display = 'inline-block';
+      linkedBtn.onclick = action.href.startsWith('/products/') ? () => {
+        try {
+          sessionStorage.setItem('lastCollectionHash', window.location.hash || '#lookbook-main');
+          sessionStorage.setItem('lastCollectionUrl', window.location.href);
+        } catch (e) {}
+      } : null;
     } else {
       linkedBtn.style.display = 'none';
+      linkedBtn.onclick = null;
     }
   }
 }

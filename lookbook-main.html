@@ -296,7 +296,7 @@
       </div>
       <nav class="flex gap-1 md:gap-4 items-center">
         <div id="desktop-category-links" class="hidden lg:flex items-center gap-1 mr-1">
-          <a href="shop.html#categories-all" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
+          <a href="shop.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Shop All</a>
           <a href="kinetic.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Kinetic</a>
           <a href="skate.html" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Skate</a>
           <!-- <a href="shop.html#categories-tops" class="px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-white transition duration-150 hover:bg-white/10">Tops</a>
@@ -328,13 +328,13 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="7" y1="12" x2="20" y2="12"></line><line x1="10" y1="17" x2="20" y2="17"></line></svg>
           </button>
           <div id="mobile-nav-menu" class="shadow-xl">
-            <a href="shop.html#categories-all" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition">Shop All</a>
+            <a href="shop.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition">Shop All</a>
             <a href="kinetic.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Kinetic</a>
             <a href="skate.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Skate</a>
-            <a href="shop.html#categories-tops" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Tops</a>
-            <a href="shop.html#categories-bottoms" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Bottoms</a>
-            <a href="shop.html#categories-outerwear" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Outerwear</a>
-            <a href="shop.html#categories-accessories" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Accessories</a>
+            <a href="shop.html?category=tops" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Tops</a>
+            <a href="shop.html?category=bottoms" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Bottoms</a>
+            <a href="shop.html?category=outerwear" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Outerwear</a>
+            <a href="shop.html?category=accessories" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Accessories</a>
             <button id="mobile-auth-button" type="button" class="w-full flex items-center justify-between px-4 py-3 text-left text-sm text-white/85 hover:text-white hover:bg-white/5 transition">
               <span>Account</span>
               <span id="mobile-auth-chip" class="text-[10px] uppercase tracking-[0.2em] text-white/45">Guest</span>
@@ -702,7 +702,7 @@
 
       window.performSearchAndRoute = function () {
         const query = searchInput.value.trim();
-        window.location.href = query ? `shop.html?q=${encodeURIComponent(query)}` : 'shop.html';
+        window.location.href = query ? `/shop.html?q=${encodeURIComponent(query)}` : '/shop.html';
       };
 
       function getNewsletterPromptState() {
@@ -785,9 +785,10 @@
       window.navigateToProduct = function (productId) {
         try {
           sessionStorage.setItem('lastCollectionHash', '#kinetic');
+          sessionStorage.setItem('lastCollectionUrl', window.location.href);
           sessionStorage.setItem('scrollPos:#kinetic', String(window.scrollY || 0));
         } catch (_) {}
-        window.location.href = `index.html#${productId}`;
+        window.location.href = `/products/${encodeURIComponent(productId)}`;
       };
 
       checkoutCloseButton?.addEventListener('click', window.closeCheckoutModal);

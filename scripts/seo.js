@@ -1,5 +1,5 @@
 // =============================================================
-// seo.js - Keeps head metadata aligned with the current hash route
+// seo.js - Keeps head metadata aligned with the current route
 // =============================================================
 
 (function () {
@@ -131,7 +131,7 @@
   }
 
   function getProductMeta(productId) {
-    const products = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+    const products = typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS) ? PRODUCTS : [];
     const product = products.find((item) => item.id === productId);
     if (!product) return null;
 
@@ -145,7 +145,7 @@
       title: `${product.title} | ${brandName}`,
       description,
       type: 'product',
-      path: '/',
+      path: `/products/${encodeURIComponent(productId)}`,
       image: product.images?.[0] || defaultImage,
       imageAlt: `${product.title} by ${brandName}`,
       product: {
@@ -158,10 +158,20 @@
   }
 
   function getRouteMeta() {
+    const productPathMatch = window.location.pathname.match(/^\/products\/([^/]+)\/?$/);
+    if (productPathMatch) {
+      try {
+        const productMeta = getProductMeta(decodeURIComponent(productPathMatch[1]));
+        if (productMeta) return productMeta;
+      } catch (error) {
+        return defaults;
+      }
+    }
+
     const hash = window.location.hash || '#home';
     const baseHash = hash.split('?')[0].split('/')[0];
 
-    if (baseHash && Array.isArray(window.PRODUCTS) && window.PRODUCTS.some((product) => `#${product.id}` === baseHash)) {
+    if (baseHash && typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS) && PRODUCTS.some((product) => `#${product.id}` === baseHash)) {
       return getProductMeta(baseHash.replace('#', '')) || defaults;
     }
 

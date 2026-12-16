@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GENKI | Live Lively</title>
   <meta name="description" content="GENKI is an independent streetwear label with limited-run drops, everyday essentials, and editorial-inspired looks built for real life." />
@@ -538,13 +539,13 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="7" y1="12" x2="20" y2="12"></line><line x1="10" y1="17" x2="20" y2="17"></line></svg>
           </button>
           <div id="mobile-nav-menu" class="shadow-xl">
-            <a href="shop.html#categories-all" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition">Shop All</a>
+            <a href="shop.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition">Shop All</a>
             <a href="kinetic.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Kinetic</a>
             <a href="skate.html" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Skate</a>
-            <a href="shop.html#categories-tops" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Tops</a>
-            <a href="shop.html#categories-bottoms" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Bottoms</a>
-            <a href="shop.html#categories-outerwear" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Outerwear</a>
-            <a href="shop.html#categories-accessories" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Accessories</a>
+            <a href="shop.html?category=tops" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Tops</a>
+            <a href="shop.html?category=bottoms" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Bottoms</a>
+            <a href="shop.html?category=outerwear" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Outerwear</a>
+            <a href="shop.html?category=accessories" class="block px-4 py-3 text-sm text-white/85 hover:text-white hover:bg-white/5 transition border-t border-white/10">Accessories</a>
             <button id="mobile-auth-button" type="button" class="w-full flex items-center justify-between px-4 py-3 text-left text-sm text-white/85 hover:text-white hover:bg-white/5 transition">
               <span>Account</span>
               <span id="mobile-auth-chip" class="text-[10px] uppercase tracking-[0.2em] text-white/45">Guest</span>
@@ -800,7 +801,7 @@
           <h2 class="text-3xl md:text-4xl font-bold mb-10 text-white border-b border-white/10 pb-4">FEATURED</h2>
           <div id="new-items-carousel" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 overflow-hidden">
             <!-- Cards kept identical to your original -->
-            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 border border-white/10 cursor-pointer" onclick="window.location.hash='#genki-esquire-jacket'">
+            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 border border-white/10 cursor-pointer" onclick="navigateToProduct('genki-esquire-jacket')">
               <div class="relative overflow-hidden">
                 <img src="https://uploads.twitchalerts.com/000/115/629/159/21699478-mockup-176681305211008-2.png" alt="Genki Esquire Packable Jacket" class="w-full h-64 object-contain bg-neutral-900 transition duration-300 hover:opacity-80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/222222/ffffff?text=Genki+Esquire+Packable+Jacket'">
                 <span class="absolute top-3 right-3 bg-blue-900 text-white text-xs px-2 py-1 font-medium">FEATURED</span>
@@ -814,7 +815,7 @@
                 </div>
               </div>
             </div>
-            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 border border-white/10 cursor-pointer" onclick="window.location.hash='#acd-kancho-hancho-shirt'">
+            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 border border-white/10 cursor-pointer" onclick="navigateToProduct('acd-kancho-hancho-shirt')">
               <div class="relative overflow-hidden">
                 <img src="https://uploads.twitchalerts.com/000/115/629/159/21699478-mockup-176586211717117-1.png" alt="[ACD] Kancho Hancho Button Up Shirt" class="w-full h-64 object-contain bg-neutral-900 transition duration-300 hover:opacity-80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/1a1a1a/ffffff?text=Cropped+Hoodie'">
                <span class="absolute top-3 right-3 bg-blue-900 text-white text-xs px-2 py-1 font-medium">FEATURED</span>
@@ -824,7 +825,7 @@
                 <p class="text-sm text-gray-400 mb-3">$50.00</p>
               </div>
             </div>
-            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 border border-white/10 cursor-pointer" onclick="window.location.hash='#genki-sakura-hoodie'">
+            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 border border-white/10 cursor-pointer" onclick="navigateToProduct('genki-sakura-hoodie')">
               <div class="relative overflow-hidden">
                 <img src="https://uploads.twitchalerts.com/000/115/629/159/21699478-mockup-17658626415530-0.png" alt="Genki Sakura Heavy Hoodie" class="w-full h-64 object-contain bg-neutral-900 transition duration-300 hover:opacity-80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/4a4a4a/ffffff?text=Sakura+Hoodie'">
                <span class="absolute top-3 right-3 bg-blue-900 text-white text-xs px-2 py-1 font-medium">FEATURED</span>
@@ -841,7 +842,7 @@
               </div>
               </div>
             </div>
-            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 hidden md:block border border-white/10 cursor-pointer" onclick="window.location.hash='#acd-neko-pastel-cap'">
+            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 hidden md:block border border-white/10 cursor-pointer" onclick="navigateToProduct('acd-neko-pastel-cap')">
               <div class="relative overflow-hidden">
                 <img src="https://uploads.twitchalerts.com/000/115/629/159/21699478-mockup-176509539212418-2.png" alt="[ACD] Neko Pastel Baseball Cap" class="w-full h-64 object-contain bg-neutral-900 transition duration-300 hover:opacity-80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/d6d6d6/000000?text=Pastel+Neko+Cap'">
                <span class="absolute top-3 right-3 bg-blue-900 text-white text-xs px-2 py-1 font-medium">FEATURED</span>
@@ -857,7 +858,7 @@
               </div>
                 </div>
             </div>
-            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 hidden xl:block border border-white/10 cursor-pointer" onclick="window.location.hash='#genki-america-snapback'">
+            <div class="bg-transparent overflow-hidden shadow-lg hover:shadow-2xl transform hover:scale-[1.02] transition duration-300 hidden xl:block border border-white/10 cursor-pointer" onclick="navigateToProduct('genki-america-snapback')">
               <div class="relative overflow-hidden">
                 <img src="https://uploads.twitchalerts.com/000/115/629/159/21699478-mockup-17617999204796-0.png" alt="[GENKI] Make America Genki Again Electric Blue Snapback" class="w-full h-64 object-contain bg-neutral-900 transition duration-300 hover:opacity-80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0000ff/ffffff?text=Electric+Blue+Snapback'">
                <span class="absolute top-3 right-3 bg-blue-900 text-white text-xs px-2 py-1 font-medium">FEATURED</span>
@@ -1003,10 +1004,10 @@
               <ul class="space-y-2">
                 <!-- categories links are functional with filtering (Counts updated for new 10 products) -->
                 <li><a href="shop.html" class="text-white hover:text-white/70 transition block" data-categories="all" data-label="All Products">All Products</a></li>
-                <li><a href="shop.html#categories-tops" class="text-white hover:text-white/70 transition block" data-categories="Tops" data-label="Tops">Tops</a></li>
-                <li><a href="shop.html#categories-bottoms" class="text-white hover:text-white/70 transition block" data-categories="Bottoms" data-label="Bottoms">Bottoms</a></li>
-                <li><a href="shop.html#categories-outerwear" class="text-white hover:text-white/70 transition block" data-categories="Outerwear" data-label="Outerwear">Outerwear</a></li>
-                <li><a href="shop.html#categories-accessories" class="text-white hover:text-white/70 transition block" data-categories="Accessories" data-label="Accessories">Accessories</a></li>
+                <li><a href="shop.html?category=tops" class="text-white hover:text-white/70 transition block" data-categories="Tops" data-label="Tops">Tops</a></li>
+                <li><a href="shop.html?category=bottoms" class="text-white hover:text-white/70 transition block" data-categories="Bottoms" data-label="Bottoms">Bottoms</a></li>
+                <li><a href="shop.html?category=outerwear" class="text-white hover:text-white/70 transition block" data-categories="Outerwear" data-label="Outerwear">Outerwear</a></li>
+                <li><a href="shop.html?category=accessories" class="text-white hover:text-white/70 transition block" data-categories="Accessories" data-label="Accessories">Accessories</a></li>
               </ul>
               
               <h3 class="text-xl font-bold mt-8 mb-4 border-b border-white/10 pb-2">FILTER</h3>
