@@ -363,7 +363,7 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
     const cardImage = colorImages[0] || product.images?.[0] || '';
     const defaultOptionLabel = getDefaultOptionLabel(product);
     const firstColor = colorVariant
-      ? { name: colorVariant.familyName, color: colorVariant.colorClass }
+      ? { name: colorVariant.familyName, color: colorVariant.swatchClass }
       : colors[0] || { name: 'Black', color: 'bg-black' };
 
     const card = document.createElement('div');

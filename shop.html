@@ -847,6 +847,7 @@
             familyKey: family.key,
             familyName: family.name,
             colorClass: family.colorClass,
+            swatchClass: typeof option === 'object' ? option?.color || family.colorClass : family.colorClass,
             images: Array.isArray(option?.images) ? option.images.filter(Boolean) : [],
             cartLabel: cartLabel || String(name).trim()
           });
