@@ -792,6 +792,44 @@
         return String(value || '').trim().toLowerCase();
       }
 
+      const COLOR_FAMILY_DETAILS = {
+        black: { name: 'Black', colorClass: 'bg-black' },
+        white: { name: 'White', colorClass: 'bg-white' },
+        gray: { name: 'Grey', colorClass: 'bg-gray-400' },
+        brown: { name: 'Brown', colorClass: 'bg-amber-700' },
+        red: { name: 'Red', colorClass: 'bg-red-600' },
+        pink: { name: 'Pink', colorClass: 'bg-pink-400' },
+        orange: { name: 'Orange', colorClass: 'bg-orange-500' },
+        yellow: { name: 'Yellow', colorClass: 'bg-yellow-400' },
+        green: { name: 'Green', colorClass: 'bg-green-500' },
+        blue: { name: 'Blue', colorClass: 'bg-blue-500' },
+        purple: { name: 'Purple', colorClass: 'bg-purple-500' },
+        multicolor: { name: 'Multicolor', colorClass: 'bg-fuchsia-500' },
+        other: { name: 'Other', colorClass: 'bg-neutral-500' }
+      };
+      const COLOR_FAMILY_ORDER = ['black', 'white', 'gray', 'brown', 'red', 'pink', 'orange', 'yellow', 'green', 'blue', 'purple', 'multicolor', 'other'];
+
+      function getColorFamily(value) {
+        const color = normalizeFilterValue(value);
+        const includes = (...terms) => terms.some((term) => color.includes(term));
+        let key = 'other';
+
+        if (includes('multi', 'rainbow', 'camo', 'camouflage')) key = 'multicolor';
+        else if (includes('black')) key = 'black';
+        else if (includes('gray', 'grey', 'ash', 'charcoal', 'silver')) key = 'gray';
+        else if (includes('white', 'ivory', 'cream')) key = 'white';
+        else if (includes('brown', 'chocolate', 'sand', 'beige', 'tan', 'khaki', 'camel')) key = 'brown';
+        else if (includes('red', 'maroon', 'burgundy', 'crimson', 'wine')) key = 'red';
+        else if (includes('pink', 'rose', 'fuchsia', 'magenta')) key = 'pink';
+        else if (includes('orange', 'coral', 'rust', 'copper')) key = 'orange';
+        else if (includes('yellow', 'gold', 'lemon', 'banana', 'mustard')) key = 'yellow';
+        else if (includes('green', 'olive', 'mint', 'sage', 'emerald', 'lime')) key = 'green';
+        else if (includes('blue', 'navy', 'cyan', 'teal', 'turquoise', 'indigo')) key = 'blue';
+        else if (includes('purple', 'violet', 'lavender')) key = 'purple';
+
+        return { key, ...COLOR_FAMILY_DETAILS[key] };
+      }
+
       function getProductSizes(product) {
         return Array.isArray(product?.sizes)
           ? product.sizes.map((size) => String(size || '').trim()).filter(Boolean)
@@ -800,16 +838,29 @@
 
       function getProductColors(product) {
         const colors = [];
-        const addColor = (option) => {
+        const addColor = (option, cartLabel = '') => {
           const name = typeof option === 'string' ? option : option?.name;
           if (!String(name || '').trim()) return;
-          colors.push({ name: String(name).trim(), colorClass: typeof option === 'object' ? option?.color || '' : '' });
+          const family = getColorFamily(name);
+          colors.push({
+            name: String(name).trim(),
+            familyKey: family.key,
+            familyName: family.name,
+            colorClass: family.colorClass,
+            images: Array.isArray(option?.images) ? option.images.filter(Boolean) : [],
+            cartLabel: cartLabel || String(name).trim()
+          });
         };
 
-        if (Array.isArray(product?.colors)) product.colors.forEach(addColor);
+        if (Array.isArray(product?.colors)) product.colors.forEach((option) => addColor(option));
         if (product?.productType !== 'deck' && Array.isArray(product?.skullOptions)) {
           product.skullOptions.forEach((option) => {
-            if (Array.isArray(option?.hoodies)) option.hoodies.forEach(addColor);
+            if (Array.isArray(option?.hoodies)) {
+              option.hoodies.forEach((hoodie) => {
+                const cartLabel = option?.name && hoodie?.name ? `${option.name} / ${hoodie.name}` : hoodie?.name || '';
+                addColor(hoodie, cartLabel);
+              });
+            }
           });
         }
 
@@ -817,7 +868,7 @@
           const key = normalizeFilterValue(color.name);
           const existing = unique.find((item) => normalizeFilterValue(item.name) === key);
           if (!existing) unique.push(color);
-          else if (!existing.colorClass && color.colorClass) existing.colorClass = color.colorClass;
+          else if (!existing.images.length && color.images.length) existing.images = color.images;
           return unique;
         }, []);
       }
@@ -841,15 +892,22 @@
             ? getProductSizes(product).map((name) => ({ name }))
             : getProductColors(product);
           productOptions.forEach((option) => {
-            const key = normalizeFilterValue(option.name);
-            const existing = options.get(key);
-            if (!existing) options.set(key, option);
-            else if (!existing.colorClass && option.colorClass) existing.colorClass = option.colorClass;
+            const value = facet === 'size' ? option.name : option.familyKey;
+            const key = normalizeFilterValue(value);
+            if (!options.has(key)) {
+              options.set(key, facet === 'size'
+                ? { name: option.name, value: option.name }
+                : { name: option.familyName, value: option.familyKey, colorClass: option.colorClass });
+            }
           });
         });
         selectedValues.forEach((value) => {
-          const key = normalizeFilterValue(value);
-          if (!options.has(key)) options.set(key, { name: value, colorClass: '' });
+          const family = facet === 'color' ? getColorFamily(value) : null;
+          const option = facet === 'size'
+            ? { name: value, value }
+            : { name: family.name, value: family.key, colorClass: family.colorClass };
+          const key = normalizeFilterValue(option.value);
+          if (!options.has(key)) options.set(key, option);
         });
 
         const availableOptions = Array.from(options.values());
@@ -864,7 +922,7 @@
             return rankDifference || a.name.localeCompare(b.name);
           });
         } else {
-          availableOptions.sort((a, b) => a.name.localeCompare(b.name));
+          availableOptions.sort((a, b) => COLOR_FAMILY_ORDER.indexOf(a.value) - COLOR_FAMILY_ORDER.indexOf(b.value));
         }
 
         section.classList.toggle('hidden', availableOptions.length === 0);
@@ -877,9 +935,9 @@
 
           const input = document.createElement('input');
           input.type = 'checkbox';
-          input.value = option.name;
+          input.value = option.value;
           input.dataset.shopFilter = facet;
-          input.checked = selectedKeys.has(normalizeFilterValue(option.name));
+          input.checked = selectedKeys.has(normalizeFilterValue(option.value));
           input.className = 'form-checkbox text-white bg-gray-700 border-gray-600 focus:ring-2 focus:ring-white';
           label.appendChild(input);
 
@@ -973,7 +1031,9 @@
         }
 
         const selectedSizes = urlParams.getAll('size').filter((size) => normalizeFilterValue(size));
-        const selectedColors = urlParams.getAll('color').filter((color) => normalizeFilterValue(color));
+        const selectedColors = [...new Set(urlParams.getAll('color')
+          .filter((color) => normalizeFilterValue(color))
+          .map((color) => getColorFamily(color).key))];
         const selectedSizeKeys = new Set(selectedSizes.map(normalizeFilterValue));
         const selectedColorKeys = new Set(selectedColors.map(normalizeFilterValue));
         renderShopFacetOptions('size', matchingProducts, selectedSizes);
@@ -982,12 +1042,22 @@
 
         const filtered = matchingProducts.filter((product) => {
           const matchesSize = !selectedSizeKeys.size || getProductSizes(product).some((size) => selectedSizeKeys.has(normalizeFilterValue(size)));
-          const matchesColor = !selectedColorKeys.size || getProductColors(product).some((color) => selectedColorKeys.has(normalizeFilterValue(color.name)));
+          const matchesColor = !selectedColorKeys.size || getProductColors(product).some((color) => selectedColorKeys.has(color.familyKey));
           return matchesSize && matchesColor;
         });
 
         if (typeof renderShopGrid === 'function') {
-          renderShopGrid(sortProductsForShop(filtered, sortBy), title);
+          const colorVariants = new Map();
+          if (selectedColorKeys.size) {
+            filtered.forEach((product) => {
+              const productColors = getProductColors(product);
+              const variant = selectedColors
+                .map((family) => productColors.find((color) => color.familyKey === family && color.images.length))
+                .find(Boolean);
+              if (variant) colorVariants.set(product.id, variant);
+            });
+          }
+          renderShopGrid(sortProductsForShop(filtered, sortBy), title, { colorVariants });
         }
       }
 

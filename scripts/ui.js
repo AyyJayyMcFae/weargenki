@@ -55,14 +55,16 @@ function getProductImageClasses(_src, baseClasses) {
   return baseClasses;
 }
 
-function getCardHoverSwapImages(product) {
-  const images = Array.isArray(product?.images) ? product.images.filter(Boolean) : [];
+function getCardHoverSwapImages(product, imageOverride) {
+  const images = Array.isArray(imageOverride) && imageOverride.length
+    ? imageOverride.filter(Boolean)
+    : Array.isArray(product?.images) ? product.images.filter(Boolean) : [];
   if (images.length < 2) return null;
   return images;
 }
 
-function attachProductCardHoverSwap(card, product) {
-  const images = getCardHoverSwapImages(product);
+function attachProductCardHoverSwap(card, product, imageOverride) {
+  const images = getCardHoverSwapImages(product, imageOverride);
   const img = card?.querySelector('img');
   if (!img || !images) return;
 
@@ -356,8 +358,13 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
   productsToRender.forEach((product) => {
     const colors = Array.isArray(product.colors) ? product.colors : [];
     const sizes = Array.isArray(product.sizes) ? product.sizes : [];
+    const colorVariant = options.colorVariants?.get(product.id);
+    const colorImages = Array.isArray(colorVariant?.images) ? colorVariant.images.filter(Boolean) : [];
+    const cardImage = colorImages[0] || product.images?.[0] || '';
     const defaultOptionLabel = getDefaultOptionLabel(product);
-    const firstColor = colors[0] || { name: 'Black', color: 'bg-black' };
+    const firstColor = colorVariant
+      ? { name: colorVariant.familyName, color: colorVariant.colorClass }
+      : colors[0] || { name: 'Black', color: 'bg-black' };
 
     const card = document.createElement('div');
     card.className = 'bg-transparent overflow-hidden shadow-lg border border-white/10 cursor-pointer hover:border-white transition';
@@ -366,7 +373,7 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
     card.innerHTML = `
       <div class="relative overflow-hidden">
         ${window.wishlistButtonMarkup(product.id)}
-        <img src="${product.images[0]}" alt="${product.title}" class="${getProductImageClasses(product.images[0], 'w-full max-h-80 aspect-[4/5] object-contain bg-neutral-900')}" style="width:100%;height:auto;">
+        <img src="${cardImage}" alt="${product.title}" class="${getProductImageClasses(cardImage, 'w-full max-h-80 aspect-[4/5] object-contain bg-neutral-900')}" style="width:100%;height:auto;">
         ${(product.badge || normalizeUrgencyTag(product.urgencyTag)) ? `
           <div class="absolute top-3 right-3 flex flex-col items-end gap-1">
             ${product.badge ? `<span class="bg-blue-900 text-white text-xs px-2 py-1 font-medium">${product.badge}</span>` : ''}
@@ -389,8 +396,8 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
         </div>
       </div>`; 
 
-    queueBackgroundCutout(card.querySelector('img'), product.images[0]);
-    attachProductCardHoverSwap(card, product);
+    queueBackgroundCutout(card.querySelector('img'), cardImage);
+    attachProductCardHoverSwap(card, product, colorImages);
 
     // Wishlist toggle
     card.querySelector('[data-wishlist-toggle]')?.addEventListener('click', async (e) => {
@@ -410,9 +417,9 @@ function renderShopGrid(productsToRender, title = 'ALL PRODUCTS', options = {}) 
       const priceCents = Math.round(getProductPriceNumber(product) * 100);
       Cart.add({
         id: product.id, title: product.title, priceCents, qty: 1,
-        color: defaultOptionLabel || undefined,
+        color: colorVariant?.cartLabel || defaultOptionLabel || undefined,
         size: sizeSelect?.value || undefined,
-        image: product.images?.[0] || undefined,
+        image: cardImage || undefined,
       });
       Cart.open();
     });
